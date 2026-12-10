@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fffaf5;
+  --color-orange: #ea580c;
+  --color-orange-dark: #9a3412;
+  --color-orange-light: #fdba74;
+  --color-ink: #292524;
+}
+
+body {
+  background-color: #fffaf5;
+  color: #292524;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Print: only the report prints, nav + sidebar hidden ---------- */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    color: #000;
+  }
+  .no-print { display: none !important; }
+}
